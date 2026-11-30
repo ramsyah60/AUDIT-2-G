@@ -21,12 +21,12 @@ Melalui repositori ini, seluruh proses pembelajaran dan penerapan konsep pengaud
 
 1. [Ikhtisar Tugas](#-ikhtisar-tugas)
 2. [Rincian Tiap Pertemuan](#-rincian-tiap-pertemuan)
-   - [Sesi 1 — Audit Siklus Penjualan & Kertas Kerja](#-sesi-1--audit-siklus-penjualan--kertas-kerja)
-   - [Sesi 2 — Artefak Pemeriksaan & Audit Sampling](#-sesi-2--artefak-pemeriksaan--audit-sampling)
-   - [Sesi 3 — Visualisasi Interaktif (HTML & 3D)](#-sesi-3--visualisasi-interaktif-html--3d)
-   - [Sesi 4 — Simulasi Isometrik](#-sesi-4--simulasi-isometrik-google-ai-studio)
-   - [Sesi 5 — Gamifikasi & Diorama Interaktif](#-sesi-5--gamifikasi--diorama-interaktif)
-   - [Sesi 6 — Materi Audio-Visual (Video AI)](#-sesi-6--materi-audio-visual-video-ai)
+   - [Pertemuan 1 — Audit Siklus Penjualan & Kertas Kerja](#-Pertemuan-1--audit-siklus-penjualan--kertas-kerja)
+   - [Pertemuan 2 — Artefak Pemeriksaan & Audit Sampling](#-Pertemuan-2--artefak-pemeriksaan--audit-sampling)
+   - [Pertemuan 3 — Visualisasi Interaktif (HTML & 3D)](#-Pertemuan-3--visualisasi-interaktif-html--3d)
+   - [Pertemuan 4 — Simulasi Isometrik](#-Pertemuan-4--simulasi-isometrik-google-ai-studio)
+   - [Pertemuan 5 — Gamifikasi & Diorama Interaktif](#-Pertemuan-5--gamifikasi--diorama-interaktif)
+   - [Pertemuan 6 — Materi Audio-Visual (Video AI)](#-Pertemuan-6--materi-audio-visual-video-ai)
 3. [Teknologi dan Format](#️-teknologi-dan-format-yang-digunakan)
 4. [Tujuan Repositori](#-tujuan-repositori)
 5. [Penutup](#-penutup)
@@ -35,9 +35,9 @@ Melalui repositori ini, seluruh proses pembelajaran dan penerapan konsep pengaud
 
 ## 📋 Ikhtisar Tugas
 
-Berikut merupakan gambaran umum pengerjaan tugas berdasarkan sesi perkuliahan:
+Berikut merupakan gambaran umum pengerjaan tugas berdasarkan Pertemuan perkuliahan:
 
-| Sesi | Fokus Pembahasan | Format Berkas |
+| Pertemuan | Fokus Pembahasan | Format Berkas |
 |:---:|:---|:---|
 | **1** | Audit Siklus Penjualan & Kertas Kerja | Excel, PDF, Word |
 | **2** | Artefak Pemeriksaan & Audit Sampling | Excel, Word |
@@ -50,9 +50,9 @@ Berikut merupakan gambaran umum pengerjaan tugas berdasarkan sesi perkuliahan:
 
 ## 📂 Rincian Tiap Pertemuan
 
-### 🔹 Sesi 1 — Audit Siklus Penjualan & Kertas Kerja
+### 🔹 Pertemuan 1 — Audit Siklus Penjualan & Kertas Kerja
 
-Sesi ini berisi kumpulan dokumen pemeriksaan siklus penjualan yang mencakup pengolahan data transaksi, penyusunan Kertas Kerja Audit (KKA), dokumentasi bukti pendukung, serta rangkuman materi mengenai perbandingan siklus akuntansi dan siklus audit.
+Pertemuan ini berisi kumpulan dokumen pemeriksaan siklus penjualan yang mencakup pengolahan data transaksi, penyusunan Kertas Kerja Audit (KKA), dokumentasi bukti pendukung, serta rangkuman materi mengenai perbandingan siklus akuntansi dan siklus audit.
 
 **Berkas terkait:**
 
@@ -61,9 +61,9 @@ Sesi ini berisi kumpulan dokumen pemeriksaan siklus penjualan yang mencakup peng
 - `laporan-audit-siklus-penjualan.pdf` — Laporan hasil pemeriksaan audit siklus penjualan.
 - Berkas pendukung lainnya yang berkaitan dengan proses pemeriksaan siklus penjualan.
 
-### 🔹 Sesi 2 — Artefak Pemeriksaan & Audit Sampling
+### 🔹 Pertemuan 2 — Artefak Pemeriksaan & Audit Sampling
 
-Sesi ini mendokumentasikan praktik pemeriksaan audit pada siklus penjualan, meliputi pengujian sampel, analisis bukti audit, serta penyelesaian studi kasus berdasarkan dokumen yang disediakan oleh klien.
+Pertemuan ini mendokumentasikan praktik pemeriksaan audit pada siklus penjualan, meliputi pengujian sampel, analisis bukti audit, serta penyelesaian studi kasus berdasarkan dokumen yang disediakan oleh klien.
 
 **Berkas terkait:**
 
@@ -71,9 +71,9 @@ Sesi ini mendokumentasikan praktik pemeriksaan audit pada siklus penjualan, meli
 - Dokumen analisis dan perhitungan audit sampling dalam format `.docx`.
 - Dokumentasi pendukung pelaksanaan pengujian audit.
 
-### 🔹 Sesi 3 — Visualisasi Interaktif (HTML & 3D)
+### 🔹 Pertemuan 3 — Visualisasi Interaktif (HTML & 3D)
 
-Sesi ini mengeksplorasi pemanfaatan teknologi berbasis web untuk menyajikan materi dan proses pemeriksaan audit melalui visualisasi interaktif. Pengembangan ini bertujuan meningkatkan pemahaman terhadap tahapan inspeksi melalui media digital yang lebih menarik, visual, dan mudah dipahami.
+Pertemuan ini mengeksplorasi pemanfaatan teknologi berbasis web untuk menyajikan materi dan proses pemeriksaan audit melalui visualisasi interaktif. Pengembangan ini bertujuan meningkatkan pemahaman terhadap tahapan inspeksi melalui media digital yang lebih menarik, visual, dan mudah dipahami.
 
 **Berkas utama:**
 
@@ -84,9 +84,9 @@ Sesi ini mengeksplorasi pemanfaatan teknologi berbasis web untuk menyajikan mate
 
 > **Catatan:** Untuk menikmati seluruh fitur interaktif, unduh berkas HTML terlebih dahulu, kemudian buka menggunakan browser seperti Google Chrome, Microsoft Edge, atau Mozilla Firefox.
 
-### 🔹 Sesi 4 — Simulasi Isometrik (Google AI Studio)
+### 🔹 Pertemuan 4 — Simulasi Isometrik (Google AI Studio)
 
-Sesi ini berfokus pada pengembangan aplikasi simulasi audit sampling dengan pendekatan visual isometrik 3D menggunakan Google AI Studio.
+Pertemuan ini berfokus pada pengembangan aplikasi simulasi audit sampling dengan pendekatan visual isometrik 3D menggunakan Google AI Studio.
 
 Simulasi dirancang untuk menggambarkan proses pengambilan sampel audit melalui lingkungan visual yang interaktif sehingga pengguna dapat memahami tahapan dan mekanisme audit sampling secara lebih eksploratif.
 
@@ -102,9 +102,9 @@ Simulasi dirancang untuk menggambarkan proses pengambilan sampel audit melalui l
 
 > **Catatan:** Ganti tautan di atas dengan URL aplikasi Google AI Studio atau tautan deployment proyek yang sebenarnya.
 
-### 🔹 Sesi 5 — Gamifikasi & Diorama Interaktif
+### 🔹 Pertemuan 5 — Gamifikasi & Diorama Interaktif
 
-Sesi ini berisi perancangan media pembelajaran audit berbasis gamifikasi melalui pengembangan diorama interaktif atau mini-game.
+Pertemuan ini berisi perancangan media pembelajaran audit berbasis gamifikasi melalui pengembangan diorama interaktif atau mini-game.
 
 Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksploratif, dan menarik dalam memahami konsep serta tahapan pemeriksaan audit melalui pendekatan interaktif.
 
@@ -120,9 +120,9 @@ Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksplora
 
 > **Catatan:** Ganti tautan di atas dengan URL aplikasi yang telah dipublikasikan atau di-deploy.
 
-### 🔹 Sesi 6 — Materi Audio-Visual (Video AI)
+### 🔹 Pertemuan 6 — Materi Audio-Visual (Video AI)
 
-Sesi ini berfokus pada penyusunan materi edukasi mengenai audit dalam bentuk konten audio-visual yang dikembangkan dengan bantuan teknologi Artificial Intelligence (AI).
+Pertemuan ini berfokus pada penyusunan materi edukasi mengenai audit dalam bentuk konten audio-visual yang dikembangkan dengan bantuan teknologi Artificial Intelligence (AI).
 
 Materi disusun melalui beberapa tahapan, mulai dari perancangan naskah, pembagian segmen, pengembangan konten, hingga produksi video sebagai media penyampaian informasi pembelajaran.
 
