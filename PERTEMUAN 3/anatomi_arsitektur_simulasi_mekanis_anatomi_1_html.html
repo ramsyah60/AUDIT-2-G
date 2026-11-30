@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomi Arsitektur &amp; Simulasi Mekanis — Anatomi_1.html</title>
+  <!-- Google Fonts: Source Serif 4, Plus Jakarta Sans, Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — BRIEFING EDITORIAL & 4-TONE ISOMETRIC RIG SHADING
+       ========================================================================= */
+    :root {
+      color-scheme: light;
+
+      /* Permukaan & Latar Briefing */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Tinta & Teks */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Garis & Bingkai */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-muted: #c8c4b8;
+
+      /* Aksen Utama & Semantik */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #d99000;
+      --warning-bg: #f9efd2;
+      --error: #b42318;
+      --error-bg: #fbe9e7;
+      --info-bg: #e6eff2;
+
+      /* Tipografi */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Skala Tipografi */
+      --display-size: clamp(1.9rem, 1.3rem + 2.5vw, 3rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.76rem;
+
+      /* Radius & Border */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* Token Shading 4-Tone Aparatus Isometrik */
+      --rig-plate-bg: #f7f5ef;
+      --rig-grid-line: #e4e0d4;
+      --rig-base-top: #3c424b;
+      --rig-base-left: #2c3138;
+      --rig-base-right: #1f2328;
+      --rig-base-stroke: #17181a;
+      --rig-foot-top: #25292f;
+      --rig-foot-left: #1a1d21;
+      --rig-foot-right: #121417;
+
+      --rig-steel-top: #d9d6cd;
+      --rig-steel-left: #b7b3a9;
+      --rig-steel-right: #928f86;
+      --rig-steel-stroke: #3c3e42;
+
+      --rig-dark-steel-top: #8f959e;
+      --rig-dark-steel-left: #6b717a;
+      --rig-dark-steel-right: #4f545c;
+
+      --rig-subject-top: #ffffff;
+      --rig-subject-left: #ebe8e0;
+      --rig-subject-right: #cbc7bc;
+
+      --rig-brass-top: #ecc65c;
+      --rig-brass-left: #ca9e28;
+      --rig-brass-right: #987312;
+
+      --rig-petrol-top: #37768c;
+      --rig-petrol-left: #1f4e5f;
+      --rig-petrol-right: #143642;
+
+      --rig-pine-top: #469473;
+      --rig-pine-left: #2b6e52;
+      --rig-pine-right: #1b4a36;
+
+      --rig-alert-top: #d94a3d;
+      --rig-alert-left: #b42318;
+      --rig-alert-right: #7d150d;
+
+      --rig-gold-top: #f8cd46;
+      --rig-gold-left: #d99000;
+      --rig-gold-right: #9c6600;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 200ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       2. LAYOUT CONTAINER & EDITORIAL BRIEFING HEADER
+       ========================================================================= */
+    .page-wrapper {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .page-wrapper {
+        padding: 2rem 2rem 5rem;
+      }
+    }
+
+    .briefing-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .top-edition-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .edition-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .main-headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.85rem 0;
+      color: var(--on-surface);
+    }
+
+    .lead-summary {
+      font-size: 1.04rem;
+      color: var(--on-surface-variant);
+      max-width: 900px;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .meta-badge {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-muted);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .meta-badge strong {
+      color: var(--secondary);
+    }
+
+    /* =========================================================================
+       3. PETA ANATOMI ARSITEKTUR 4-LAPISAN (INTERACTIVE LAYER NAVIGATOR)
+       ========================================================================= */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .xray-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .xray-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all var(--dur-short) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .xray-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .xray-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .layers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .layers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .layers-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .layer-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .layer-card:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .layer-card.selected {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+      box-shadow: 4px 4px 0 var(--outline);
+    }
+
+    .layer-card.selected::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-container);
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+    }
+
+    .layer-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .layer-tag {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-muted);
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+      font-size: 0.68rem;
+      color: var(--on-surface);
+    }
+
+    .layer-card.selected .layer-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .layer-name {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0.25rem 0;
+    }
+
+    .layer-desc {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Panel Bedah Lapisan Aktif & Inspektor Kode */
+    .layer-inspector-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: 1.25rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .layer-inspector-box {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .inspector-prose h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .inspector-prose p {
+      margin: 0 0 0.85rem 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+
+    .subcomponents-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .subcomp-item {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: 0.55rem 0.8rem;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.86rem;
+    }
+
+    .subcomp-item strong {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Token Swatch Visualizer (Khusus Lapisan 1) */
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .swatch-chip {
+      border: 1px solid var(--outline-muted);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: 0.35rem;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+    }
+
+    .swatch-color {
+      height: 22px;
+      border-radius: 2px;
+      border: 1px solid rgba(23,24,26,0.2);
+      margin-bottom: 4px;
+    }
+
+    /* Code Inspector Terminal (Editorial Dark-Ink Briefing Style) */
+    .code-inspector-panel {
+      background: #17181a;
+      color: #faf9f5;
+      border-radius: var(--rounded-lg);
+      border: 1.5px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .code-topbar {
+      background: #232529;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #35383e;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+    }
+
+    .code-file-label {
+      color: #f2b705;
+      font-weight: 600;
+    }
+
+    .copy-code-btn {
+      background: #2f3238;
+      color: #faf9f5;
+      border: 1px solid #4a4e57;
+      border-radius: var(--badge-radius);
+      padding: 0.2rem 0.55rem;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+      background: #3e424a;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 0.95rem 1rem;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 330px;
+      color: #e6e2d6;
+      white-space: pre;
+    }
+
+    .code-caption {
+      background: #1f2124;
+      border-top: 1px solid #35383e;
+      padding: 0.55rem 0.9rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: #c4bfb2;
+    }
+
+    /* =========================================================================
+       4. SIMULATOR X-RAY & SPLIT-SCREEN AUDIT WORKPAPER (LIVE EXECUTION)
+       ========================================================================= */
+    .simulator-banner {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--positive);
+      box-shadow: 0 0 0 3px var(--positive-bg);
+      flex-shrink: 0;
+    }
+
+    .sim-controls-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mini-ctrl-btn {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mini-ctrl-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mini-ctrl-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    /* Split Screen Grid (Replikasi Struktural Anatomi_1.html) */
+    .split-dashboard {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1060px) {
+      .split-dashboard {
+        grid-template-columns: 1.12fr 0.88fr;
+      }
+    }
+
+    /* Left Panel: Isometric Rig Panel */
+    .rig-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 1060px) {
+      .rig-panel {
+        position: sticky;
+        top: 1rem;
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 0.6rem;
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .status-indicator.pass {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    .status-indicator.alert {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* SVG Viewport */
+    .svg-viewport {
+      width: 100%;
+      aspect-ratio: 700 / 460;
+      min-height: 310px;
+      background: var(--rig-plate-bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svg-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rig-tooltip {
+      position: absolute;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 140ms var(--ease-out);
+      z-index: 15;
+      max-width: 240px;
+      line-height: 1.35;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .viewport-legend {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .legend-pill {
+      background: rgba(250, 249, 245, 0.92);
+      border: 1px solid var(--outline-variant);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    /* Telemetry Strip 4-Sel */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      background: var(--surface-container);
+      padding: 0.45rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    @media (min-width: 560px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .telemetry-cell {
+      background: var(--surface-container-low);
+      padding: 0.45rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      text-align: center;
+    }
+
+    .telemetry-label {
+      font-size: 0.65rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .telemetry-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .telemetry-val.err {
+      color: var(--error);
+    }
+
+    .telemetry-val.ok {
+      color: var(--positive);
+    }
+
+    /* Selector 5 Transaksi STOT */
+    .trx-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .trx-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.6rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .trx-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .trx-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .trx-btn .trx-code {
+      font-weight: 700;
+    }
+
+    .trx-btn .trx-client {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trx-btn.active .trx-client {
+      color: var(--primary-container);
+    }
+
+    /* Right Panel: Audit Working Papers */
+    .analysis-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .workpaper-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: 1.2rem;
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 0.85rem 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .assertion-badge-list {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .assertion-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+      font-weight: 600;
+    }
+
+    .assertion-chip.violated {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .assertion-chip.neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-muted);
+    }
+
+    .diagnosis-box {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      background: var(--surface-container);
+      padding: 0.85rem 1rem;
+      border-radius: var(--rounded);
+      border-left: 3.5px solid var(--secondary);
+    }
+
+    .diagnosis-box.alert-border {
+      border-left-color: var(--error);
+    }
+
+    /* Tabs Working Paper */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      border-bottom: 1.5px solid var(--outline);
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.45rem 0.8rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Audit Financial Table */
+    .audit-table-wrapper {
+      overflow-x: auto;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.audit-table th,
+    table.audit-table td {
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+
+    table.audit-table th {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .num-col {
+      text-align: right !important;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+
+    .delta-positive {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .delta-negative {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Waterfall Container */
+    .waterfall-container {
+      width: 100%;
+      height: 215px;
+      margin-top: 0.5rem;
+      background: var(--rig-plate-bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem;
+    }
+
+    /* AJE Cards */
+    .aje-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .aje-item {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: 0.65rem 0.85rem;
+      transition: all var(--dur-short) var(--ease-out);
+    }
+
+    .aje-item.highlighted {
+      border: 1.5px solid var(--error);
+      background: var(--error-bg);
+    }
+
+    .aje-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .aje-entry {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      margin-left: 0.5rem;
+      color: var(--on-surface);
+    }
+
+    .aje-entry.credit {
+      margin-left: 1.75rem;
+    }
+
+    .aje-reason {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.35rem;
+      font-style: italic;
+    }
+
+    /* X-Ray Highlight Pulse */
+    .xray-highlight-outline {
+      outline: 3px solid var(--primary-container);
+      outline-offset: 3px;
+    }
+
+    .briefing-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- =======================================================================
+         1. HEADER BRIEFING EDITORIAL
+         ======================================================================= -->
+    <header class="briefing-header">
+      <div class="top-edition-bar">
+        <span><span class="edition-pill">DOSSIER ARSITEKTUR</span> &nbsp;BEDAH STRUKTUR KODE &amp; SIMULASI AUDIT</span>
+        <span>REV. WORKPAPER &bull; AREANS 18TH ED. CH. 14</span>
+      </div>
+      <div class="kicker">Anatomi Interaktif Dinamis &bull; Dokumen Sumber: Anatomi_1.html</div>
+      <h1 class="main-headline">Anatomi Mekanis Audit Siklus Penjualan &amp; Penagihan</h1>
+      <p class="lead-summary">
+        Dekonstruksi arsitektur perangkat lunak dan aparatus simulasi mekanis untuk audit siklus penjualan &amp; penagihan <strong>PT Distribusi Nusantara Mandiri (31 Desember 2023)</strong>. Eksplorasi 4 lapisan arsitektur dari token desain editorial, layout <em>split-screen</em>, mesin proyeksi isometrik 30&deg;, hingga rekonsiliasi jurnal penyesuaian (AJE) secara langsung.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-badge">File: <strong>Anatomi_1.html</strong></span>
+        <span class="meta-badge">Klien: <strong>PT Distribusi Nusantara Mandiri</strong></span>
+        <span class="meta-badge">Periode: <strong>31 Des 2023</strong></span>
+        <span class="meta-badge">Kerangka: <strong>Arens 18th Ed. Ch. 14</strong></span>
+        <span class="meta-badge">Arsitektur: <strong>Single-File Isomorphic SVG Rig</strong></span>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         2. PETA ANATOMI ARSITEKTUR 4-LAPISAN (INTERACTIVE LAYER EXPLORER)
+         ======================================================================= -->
+    <section aria-label="Peta Anatomi Arsitektur 4-Lapisan">
+      <div class="section-header-row">
+        <div>
+          <div class="kicker" style="margin-bottom: 2px;">Bagian I &bull; Bedah Struktural</div>
+          <h2 class="section-title">Peta Anatomi Arsitektur 4-Lapisan</h2>
+        </div>
+        <div class="xray-toggle-group">
+          <button type="button" class="xray-btn" id="btn-xray-toggle" onclick="toggleXrayMode()">
+            <span id="xray-dot">&#9673;</span> Mode X-Ray Anotasi SVG: <strong id="xray-state-label">OFF</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Layer Selector Cards -->
+      <div class="layers-grid" id="layers-grid">
+        <button type="button" class="layer-card selected" data-layer="1" onclick="selectArchitectureLayer(1)">
+          <div>
+            <div class="layer-num">
+              <span>Lapisan 01</span>
+              <span class="layer-tag">CSS :root</span>
+            </div>
+            <h3 class="layer-name">Token Desain &amp; Estetika Briefing</h3>
+            <p class="layer-desc">Palet krem-tinta (#faf9f5 / #17181a), pasangan tipografi editorial 3-keluarga, dan sistem shading 4-tone rig.</p>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.7rem; color: var(--secondary);">Klik untuk inspeksi token &rarr;</div>
+        </button>
+
+        <button type="button" class="layer-card" data-layer="2" onclick="selectArchitectureLayer(2)">
+          <div>
+            <div class="layer-num">
+              <span>Lapisan 02</span>
+              <span class="layer-tag">DOM &amp; Grid</span>
+            </div>
+            <h3 class="layer-name">Layout Split-Screen &amp; Panel UI</h3>
+            <p class="layer-desc">Grid asimetris 1.15fr : 0.85fr dengan Rig Panel sticky di kiri, Telemetry Strip 4-sel, dan 3 tab kertas kerja.</p>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.7rem; color: var(--secondary);">Klik untuk inspeksi UI &rarr;</div>
+        </button>
+
+        <button type="button" class="layer-card" data-layer="3" onclick="selectArchitectureLayer(3)">
+          <div>
+            <div class="layer-num">
+              <span>Lapisan 03</span>
+              <span class="layer-tag">SVG 30&deg; Math</span>
+            </div>
+            <h3 class="layer-name">Mesin Proyeksi Isometrik &amp; Kinetika</h3>
+            <p class="layer-desc">Transformasi vektor isoProj(x,y,z), generator kuboid createIsoBlock, 4 stasiun kendali, dan loop requestAnimationFrame.</p>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.7rem; color: var(--secondary);">Klik untuk inspeksi geometri &rarr;</div>
+        </button>
+
+        <button type="button" class="layer-card" data-layer="4" onclick="selectArchitectureLayer(4)">
+          <div>
+            <div class="layer-num">
+              <span>Lapisan 04</span>
+              <span class="layer-tag">Audit Engine</span>
+            </div>
+            <h3 class="layer-name">Basis Pengetahuan Audit &amp; Keuangan</h3>
+            <p class="layer-desc">5 sampel STOT (TRX-001 s.d. 005), evaluasi 4 asersi Arens, 4 jurnal AJE, dan grafik waterfall laba bersih.</p>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.7rem; color: var(--secondary);">Klik untuk inspeksi logika &rarr;</div>
+        </button>
+      </div>
+
+      <!-- Detailed Layer Inspector + Code Snippet Viewer -->
+      <div class="layer-inspector-box" id="layer-inspector-box">
+        <div class="inspector-prose" id="layer-prose-container">
+          <!-- Diisi secara dinamis oleh JavaScript -->
+        </div>
+
+        <div class="code-inspector-panel">
+          <div class="code-topbar">
+            <span class="code-file-label" id="code-snippet-title">Anatomi_1.html &mdash; :root Design Tokens</span>
+            <button type="button" class="copy-code-btn" id="copy-btn" onclick="copyCurrentCode()">Salin Snippet</button>
+          </div>
+          <pre class="code-pre" id="code-snippet-body"></pre>
+          <div class="code-caption" id="code-snippet-caption">
+            Alur Data: Variabel CSS kustom mengikat seluruh antarmuka editorial sekaligus permukaan poligon SVG 4-tone.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SIMULATOR X-RAY & SPLIT-SCREEN AUDIT WORKPAPER (INTERAKTIF LIVE)
+         ======================================================================= -->
+    <section aria-label="Simulator Mekanis & Kertas Kerja Audit">
+      <div class="section-header-row">
+        <div>
+          <div class="kicker" style="margin-bottom: 2px;">Bagian II &bull; Simulasi Langsung &amp; Kertas Kerja</div>
+          <h2 class="section-title">Aparatus Pengendalian Transaksi &amp; Kertas Kerja Audit</h2>
+        </div>
+      </div>
+
+      <!-- Control Bar for Simulator -->
+      <div class="simulator-banner">
+        <div class="banner-left">
+          <span class="live-dot" id="sim-live-dot"></span>
+          <span><strong>Simulator Terintegrasi:</strong> Pilih sampel transaksi atau klik langsung stasiun pada kanvas SVG untuk menginspeksi mekanisme pengendalian.</span>
+        </div>
+        <div class="sim-controls-inline">
+          <button type="button" class="mini-ctrl-btn active" id="btn-anim-toggle" onclick="toggleConveyorAnimation()">
+            Kinetika Konveyor: AKTIF
+          </button>
+          <button type="button" class="mini-ctrl-btn" onclick="cycleNextTransaction()">
+            Sampel Berikutnya &raquo;
+          </button>
+        </div>
+      </div>
+
+      <!-- Split-Screen Dashboard (Replikasi Arsitektur Anatomi_1.html) -->
+      <div class="split-dashboard">
+        <!-- LEFT PANEL: Physical Isometric Audit Rig -->
+        <div class="rig-panel" id="sim-rig-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Aparatus Pengendalian Transaksi</h3>
+            <div id="rig-status" class="status-indicator pass">
+              <span>&bull;</span> <span id="status-text">SISTEM NORMAL / VALID</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Viewport 700x460 -->
+          <div class="svg-viewport" id="viewport-box">
+            <div class="rig-tooltip" id="rig-tooltip">Inspeksi Komponen</div>
+            <svg id="audit-rig-svg" viewBox="0 0 700 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Simulasi Isometrik 4 Stasiun Pengendalian Audit">
+              <!-- Layer SVG dibangun oleh mesin isoProj & createIsoBlock -->
+            </svg>
+            <div class="viewport-legend">
+              <span class="legend-pill">Proyeksi: Isometrik 30&deg; (cos 30&deg;=0.866, sin 30&deg;=0.5)</span>
+              <span class="legend-pill">Klik stasiun pada rig untuk detail</span>
+            </div>
+          </div>
+
+          <!-- Telemetry Strip 4-Sel -->
+          <div class="telemetry-strip" id="sim-telemetry-strip">
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Katup Kredit</div>
+              <div class="telemetry-val ok" id="tele-valve">100% (OK)</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Silinder Pengiriman</div>
+              <div class="telemetry-val ok" id="tele-shipping">VERIFIED (BL)</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Roda Gigi Penagihan</div>
+              <div class="telemetry-val ok" id="tele-billing">ENGAGED</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Sakelar Cutoff</div>
+              <div class="telemetry-val ok" id="tele-cutoff">LOCKED</div>
+            </div>
+          </div>
+
+          <!-- Transaction Selector Buttons (5 Sampel STOT) -->
+          <div id="sim-trx-selector">
+            <div class="kicker" style="margin-bottom: 6px; font-size: 0.7rem;">Pilih Transaksi Sampel Audit (STOT):</div>
+            <div class="trx-selector-grid">
+              <button type="button" class="trx-btn active" onclick="selectTransaction(1)">
+                <span class="trx-code">TRX-001 (Pass)</span>
+                <span class="trx-client">Toko Utama Jaya</span>
+              </button>
+              <button type="button" class="trx-btn" onclick="selectTransaction(2)">
+                <span class="trx-code">TRX-002 (Kredit)</span>
+                <span class="trx-client">Ritel Makmur</span>
+              </button>
+              <button type="button" class="trx-btn" onclick="selectTransaction(3)">
+                <span class="trx-code">TRX-003 (Fiktif)</span>
+                <span class="trx-client">PT Serba Ada</span>
+              </button>
+              <button type="button" class="trx-btn" onclick="selectTransaction(4)">
+                <span class="trx-code">TRX-004 (Unbilled)</span>
+                <span class="trx-client">Minimarket Sentrosa</span>
+              </button>
+              <button type="button" class="trx-btn" onclick="selectTransaction(5)">
+                <span class="trx-code">TRX-005 (Cutoff)</span>
+                <span class="trx-client">Toko Bintang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: Audit Working Papers & Financial Reconciliation -->
+        <div class="analysis-panel" id="sim-analysis-panel">
+          <!-- Card 1: Detail Pengujian Transaksi (TOC / STOT) -->
+          <div class="workpaper-card">
+            <div class="card-title">
+              <span>Detail Pengujian Audit Transaksi</span>
+              <span class="assertion-chip neutral" id="trx-id-chip">TRX-001</span>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <div style="font-size: 1.08rem; font-weight: 700;" id="trx-title">TRX-001: Toko Utama Jaya</div>
+              <div style="font-size: 0.82rem; font-family: var(--font-label); color: var(--on-surface-variant); margin-top: 2px;" id="trx-sub">
+                Nilai Transaksi: Rp 45.000.000 | Limit Kredit: Rp 100.000.000 | Tgl Faktur: 2023-12-15
+              </div>
+            </div>
+
+            <!-- Evaluasi Asersi Audit -->
+            <div style="margin-bottom: 0.9rem;">
+              <div class="kicker" style="font-size: 0.68rem;">Evaluasi Asersi Audit Transaksi (Arens Ch. 14):</div>
+              <div class="assertion-badge-list" id="assertion-chips"></div>
+            </div>
+
+            <!-- Diagnosa Aparatus Mekanis -->
+            <div class="diagnosis-box" id="trx-diagnosis"></div>
+          </div>
+
+          <!-- Card 2: Financial Statements, AJE & Matrix Tabs -->
+          <div class="workpaper-card" id="sim-financial-card">
+            <div class="tab-bar">
+              <button type="button" class="tab-btn active" data-tab="tab-financials" onclick="switchTab(this, 'tab-financials')">Laporan Keuangan (Audit)</button>
+              <button type="button" class="tab-btn" data-tab="tab-aje" onclick="switchTab(this, 'tab-aje')">Jurnal Penyesuaian (AJE)</button>
+              <button type="button" class="tab-btn" data-tab="tab-matrix" onclick="switchTab(this, 'tab-matrix')">Matriks Program Audit</button>
+            </div>
+
+            <!-- Tab 1: Laporan Keuangan Unaudited vs Audited + Waterfall -->
+            <div id="tab-financials" class="tab-content active">
+              <div class="audit-table-wrapper">
+                <table class="audit-table">
+                  <thead>
+                    <tr>
+                      <th>Akun Laporan Keuangan</th>
+                      <th class="num-col">Unaudited (Rp)</th>
+                      <th class="num-col">AJE Audit (Rp)</th>
+                      <th class="num-col">Audited (Rp)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Penjualan Bersih (4100)</strong></td>
+                      <td class="num-col">8.500.000.000</td>
+                      <td class="num-col delta-positive" id="aje-sales">+7.000.000</td>
+                      <td class="num-col" id="audited-sales">8.507.000.000</td>
+                    </tr>
+                    <tr>
+                      <td>Harga Pokok Penjualan (5100)</td>
+                      <td class="num-col">(5.950.000.000)</td>
+                      <td class="num-col">0</td>
+                      <td class="num-col">(5.950.000.000)</td>
+                    </tr>
+                    <tr style="background: var(--surface-container);">
+                      <td><strong>Laba Kotor (Gross Profit)</strong></td>
+                      <td class="num-col"><strong>2.550.000.000</strong></td>
+                      <td class="num-col delta-positive" id="aje-gp">+7.000.000</td>
+                      <td class="num-col"><strong id="audited-gp">2.557.000.000</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Beban Kerugian Piutang (6100)</td>
+                      <td class="num-col">(42.500.000)</td>
+                      <td class="num-col delta-negative" id="aje-baddebt">-5.000.000</td>
+                      <td class="num-col" id="audited-baddebt">(47.500.000)</td>
+                    </tr>
+                    <tr style="background: var(--surface-container-high);">
+                      <td><strong>Laba Bersih Sebelum Pajak</strong></td>
+                      <td class="num-col"><strong>1.700.000.000</strong></td>
+                      <td class="num-col delta-positive" id="aje-net-inc">+2.000.000</td>
+                      <td class="num-col"><strong id="audited-net-inc">1.702.000.000</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" style="height: 6px; background: transparent; border: none;"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Piutang Usaha (1120)</strong></td>
+                      <td class="num-col">850.000.000</td>
+                      <td class="num-col delta-positive" id="aje-ar">+7.000.000</td>
+                      <td class="num-col" id="audited-ar">857.000.000</td>
+                    </tr>
+                    <tr>
+                      <td>Cadangan Kerugian Piutang (1130)</td>
+                      <td class="num-col">(42.500.000)</td>
+                      <td class="num-col delta-negative" id="aje-allowance">-5.000.000</td>
+                      <td class="num-col" id="audited-allowance">(47.500.000)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Grafik Waterfall SVG -->
+              <div style="margin-top: 1rem;">
+                <div class="kicker" style="font-size: 0.68rem;">Dampak Koreksi Audit Terhadap Laba Bersih (Rp Juta):</div>
+                <div class="waterfall-container">
+                  <svg id="waterfall-svg" viewBox="0 0 520 205" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%;"></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Jurnal Penyesuaian (AJE-01 s.d. AJE-04) -->
+            <div id="tab-aje" class="tab-content">
+              <div class="aje-list">
+                <div class="aje-item" id="aje-card-3">
+                  <div class="aje-header">
+                    <span>AJE-01: Koreksi Penjualan Fiktif (TRX-003 PT Serba Ada)</span>
+                    <span class="assertion-chip violated">Keterjadian (Occurrence)</span>
+                  </div>
+                  <div class="aje-entry">(Dr.) Penjualan Bersih (4100) .................... Rp 85.000.000</div>
+                  <div class="aje-entry credit">(Cr.) Piutang Usaha (1120) .................... Rp 85.000.000</div>
+                  <div class="aje-reason">Keterangan: Eliminasi pencatatan penjualan faktur INV-2023-883 tanpa Surat Jalan / bukti pengiriman fisik barang.</div>
+                </div>
+
+                <div class="aje-item" id="aje-card-4">
+                  <div class="aje-header">
+                    <span>AJE-02: Koreksi Pengiriman Unbilled (TRX-004 Minimarket Sentrosa)</span>
+                    <span class="assertion-chip violated">Kelengkapan (Completeness)</span>
+                  </div>
+                  <div class="aje-entry">(Dr.) Piutang Usaha (1120) .................... Rp 32.000.000</div>
+                  <div class="aje-entry credit">(Cr.) Penjualan Bersih (4100) .................... Rp 32.000.000</div>
+                  <div class="aje-reason">Keterangan: Pencatatan faktur penjualan atas pengiriman barang tanggal 29 Des 2023 (BL-2023-904) yang belum ditagih.</div>
+                </div>
+
+                <div class="aje-item" id="aje-card-5">
+                  <div class="aje-header">
+                    <span>AJE-03: Koreksi Pisah Batas Penjualan (TRX-005 Toko Bintang)</span>
+                    <span class="assertion-chip violated">Pisah Batas (Cutoff)</span>
+                  </div>
+                  <div class="aje-entry">(Dr.) Piutang Usaha (1120) .................... Rp 60.000.000</div>
+                  <div class="aje-entry credit">(Cr.) Penjualan Bersih (4100) .................... Rp 60.000.000</div>
+                  <div class="aje-reason">Keterangan: Pengakuan penjualan atas barang yang dikirim 30 Des 2023 (BL-2023-905) namun baru dicatat Jan 2024.</div>
+                </div>
+
+                <div class="aje-item" id="aje-card-2">
+                  <div class="aje-header">
+                    <span>AJE-04: Tambahan Cadangan Kerugian Piutang (TRX-002 Ritel Makmur)</span>
+                    <span class="assertion-chip violated">Akurasi &amp; Penilaian</span>
+                  </div>
+                  <div class="aje-entry">(Dr.) Beban Kerugian Piutang (6100) ............ Rp 5.000.000</div>
+                  <div class="aje-entry credit">(Cr.) Cadangan Kerugian Piutang (1130) ........ Rp 5.000.000</div>
+                  <div class="aje-reason">Keterangan: Penyesuaian estimasi kerugian piutang atas transaksi pelampauan limit kredit tanpa otorisasi formal.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Matriks Program Audit (Arens Table 14-2) -->
+            <div id="tab-matrix" class="tab-content">
+              <div class="audit-table-wrapper">
+                <table class="audit-table">
+                  <thead>
+                    <tr>
+                      <th>Tujuan Audit (Arens Ch 14)</th>
+                      <th>Pengendalian Kunci Klien</th>
+                      <th>Pengujian Pengendalian (TOC)</th>
+                      <th>Pengujian Substantif (STOT)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Keterjadian (Occurrence)</strong></td>
+                      <td>Faktur terbit otomatis hanya jika ada Surat Jalan (BL) terverifikasi.</td>
+                      <td>Periksa ketersediaan BL terlampir pada sampel faktur penjualan.</td>
+                      <td>Vouching Jurnal Penjualan ke Faktur, BL, dan Pesanan Pembeli.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kelengkapan (Completeness)</strong></td>
+                      <td>Dokumen pengiriman (BL) bernomor urut tercetak (prenumbered).</td>
+                      <td>Uji kelengkapan nomor urut BL gudang periode 2023.</td>
+                      <td>Tracing Surat Jalan pengiriman akhir tahun ke Jurnal Penjualan.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Akurasi (Accuracy)</strong></td>
+                      <td>Otorisasi limit kredit wajib sebelum cetak Surat Jalan.</td>
+                      <td>Uji otorisasi kredit pada Log Otorisasi Sistem ERP.</td>
+                      <td>Bandingkan harga di faktur dengan Master Price List resmi.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Pisah Batas (Cutoff)</strong></td>
+                      <td>Pencatatan tanggal pengiriman otomatis saat barang keluar gudang.</td>
+                      <td>Bandingkan tanggal register gudang dengan tanggal penagihan.</td>
+                      <td>Uji pisah batas penjualan 5 hari sebelum dan sesudah 31 Des 2023.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="briefing-footer">
+      <span>Anatomi Interaktif &bull; Bedah Arsitektur <strong>Anatomi_1.html</strong></span>
+      <span>Kertas Kerja Audit Siklus Penjualan &amp; Penagihan &bull; PT Distribusi Nusantara Mandiri (2023)</span>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. ARCHITECTURE ANATOMY KNOWLEDGE BASE (4 LAYERS + CODE INSPECTOR)
+       ========================================================================= */
+    const architectureLayers = {
+      1: {
+        title: 'Lapisan 01 — Token Desain & Sistem Estetika Briefing',
+        summary: 'Seluruh antarmuka Anatomi_1.html dibangun di atas sistem token CSS (:root) bergaya editorial briefing dengan kontras tinggi (krem #faf9f5 dan tinta gelap #17181a). Uniknya, sistem warna tidak hanya mengatur kartu UI, tetapi juga mendefinisikan palet pencahayaan 4-tone (top, left, right, stroke) untuk material mekanis SVG isometrik seperti baja gelap, kuningan (brass), petrol, pinus, dan indikator bahaya.',
+        subcomponents: [
+          {
+            name: 'Palet Editorial & Semantik Audit',
+            detail: '--background (#faf9f5), --surface-container (#f1efe8), --on-surface (#17181a), --positive (#2b6e52 untuk status PASS), dan --error (#b42318 untuk status ALERT/VIOLATED).'
+          },
+          {
+            name: 'Pasangan Tipografi 3-Keluarga',
+            detail: 'Source Serif 4 untuk judul naratif bergaya dokumen resmi, Plus Jakarta Sans untuk keterbacaan analitis, dan Geist Mono untuk telemetri, kode transaksi, serta angka akuntansi.'
+          },
+          {
+            name: 'Token Shading 4-Tone Aparatus Isometrik',
+            detail: 'Setiap material 3D memiliki 3 tingkat kecerahan bidang (top paling terang, left sedang, right paling gelap) ditambah garis tepi kontras untuk menciptakan ilusi kedalaman tanpa WebGL.'
+          }
+        ],
+        showSwatches: true,
+        codeTitle: 'Anatomi_1.html — CSS :root Design & 4-Tone Rig Tokens',
+        codeCaption: 'Alur Data: Token warna diteruskan langsung ke atribut fill poligon SVG melalui fungsi createIsoBlock().',
+        code: `:root {
+  /* Briefing Editorial Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --on-surface: #17181a;
+  --primary-container: #f2b705;
+  --secondary: #1f4e5f;
+  --positive: #2b6e52;
+  --error: #b42318;
+
+  /* Isometric 4-Tone Material Shading */
+  --rig-base-top: #3c424b;
+  --rig-base-left: #2c3138;
+  --rig-base-right: #1f2328;
+
+  --rig-pine-top: #469473;   /* Status Valid / Pass */
+  --rig-pine-left: #2b6e52;
+  --rig-pine-right: #1b4a36;
+
+  --rig-alert-top: #d94a3d;  /* Status Anomali / Fraud */
+  --rig-alert-left: #b42318;
+  --rig-alert-right: #7d150d;
+}`
+      },
+      2: {
+        title: 'Lapisan 02 — Struktur Layout Split-Screen & Panel UI',
+        summary: 'Tata letak utama menggunakan CSS Grid asimetris (.dashboard-grid dengan proporsi 1.15fr : 0.85fr pada layar desktop >= 1024px) yang memisahkan visualisasi mekanis interaktif di sisi kiri dengan kertas kerja audit di sisi kanan.',
+        subcomponents: [
+          {
+            name: 'Rig Panel Sticky (.rig-panel)',
+            detail: 'Menempel di viewport saat kertas kerja di-scroll. Memuat header status sistem, kanvas SVG responsif (viewBox 700x480), strip telemetri 4-sel, dan grid pemilih 5 sampel transaksi STOT.'
+          },
+          {
+            name: 'Telemetry Strip 4-Sel (.telemetry-strip)',
+            detail: 'Membaca parameter state real-time dari 4 stasiun mekanis: Katup Kredit, Silinder Pengiriman, Roda Gigi Penagihan, dan Sakelar Cutoff.'
+          },
+          {
+            name: 'Analysis Panel & 3 Tab Kerja Audit (.analysis-panel)',
+            detail: 'Menampilkan kartu diagnosis asersi Arens Ch. 14 di atas, diikuti sistem tab untuk Laporan Keuangan (Unaudited vs Audited + Waterfall), Jurnal Penyesuaian (AJE), dan Matriks Program Audit.'
+          }
+        ],
+        showSwatches: false,
+        codeTitle: 'Anatomi_1.html — Split-Screen Grid & Sticky Rig Architecture',
+        codeCaption: 'Alur Data: Klik tombol .trx-btn memicu selectTransaction(id) yang memperbarui kedua sisi grid secara sinkron.',
+        code: `/* Layout Split-Screen Asimetris */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+/* Panel Aparatus Sticky di Sisi Kiri */
+.rig-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  position: sticky;
+  top: var(--space-md);
+}`
+      },
+      3: {
+        title: 'Lapisan 03 — Mesin Proyeksi Isometrik 30° & Kinetika SVG',
+        summary: 'Alih-alih menggunakan gambar statis, Anatomi_1.html merender mesin pengendalian internal secara prosedural menggunakan matematika proyeksi isometrik 30 derajat. Setiap stasiun direpresentasikan sebagai balok 3D dengan 3 sisi poligon yang merespons parameter kontrol transaksi.',
+        subcomponents: [
+          {
+            name: 'Transformasi Koordinat isoProj(x, y, z)',
+            detail: 'Mengonversi koordinat ruang 3D (x, y, z) ke bidang layar 2D menggunakan faktor cos(30°) = 0.866 dan sin(30°) = 0.5 terhadap titik asal (originX, originY).'
+          },
+          {
+            name: 'Generator Kuboid 4-Tone createIsoBlock()',
+            detail: 'Menghitung 8 titik sudut kuboid dan menyusun 3 poligon SVG (Top +Z, Left +Y, Right +X) dengan pencahayaan terarah untuk membentuk alas mesin, rel konveyor, katup, piston, dan blok dokumen.'
+          },
+          {
+            name: '4 Stasiun Mekanis & Loop Kinetika',
+            detail: 'Station 1 (Katup Kredit), Station 2 (Silinder BL), Station 3 (Roda Gigi Billing berputar via requestAnimationFrame), dan Station 4 (Sakelar Cutoff 2023/2024).'
+          }
+        ],
+        showSwatches: false,
+        codeTitle: 'Anatomi_1.html — isoProj() & Procedural Isometric Engine',
+        codeCaption: 'Alur Data: stepAnimation() memperbarui state.gearAngle dan state.conveyorX pada tiap frame animasi.',
+        code: `/* Proyeksi Isometrik 30 Derajat: (x, y, z) -> (screenX, screenY) */
+function isoProj(x, y, z, originX = 350, originY = 240) {
+  const isoX = (x - y) * 0.866;
+  const isoY = (x + y) * 0.5 - z;
+  return {
+    x: originX + isoX,
+    y: originY + isoY
+  };
+}
+
+/* Loop Kinetika Roda Gigi & Paket Dokumen Konveyor */
+function stepAnimation() {
+  const trx = transactions[currentTrxId];
+  if (trx.rigState.gearEngaged) {
+    state.gearAngle = (state.gearAngle + 2) % 360;
+  }
+  state.conveyorX = (state.conveyorX + 1.2) % 260;
+  renderMovingParts();
+  state.rafId = requestAnimationFrame(stepAnimation);
+}`
+      },
+      4: {
+        title: 'Lapisan 04 — Basis Pengetahuan Audit & Kalkulasi Keuangan',
+        summary: 'Lapisan logika bisnis menyimpan 5 skenario transaksi sampel audit (STOT) yang merepresentasikan kondisi normal maupun 4 jenis salah saji material dalam siklus penjualan & penagihan menurut Arens 18th Ed. Chapter 14.',
+        subcomponents: [
+          {
+            name: '5 Sampel Transaksi STOT (TRX-001 s.d. TRX-005)',
+            detail: 'TRX-001 Valid (Rp 45Jt), TRX-002 Pelampauan Limit Kredit (Rp 120Jt > Rp 50Jt), TRX-003 Penjualan Fiktif tanpa BL (Rp 85Jt), TRX-004 Pengiriman Unbilled (Rp 32Jt), dan TRX-005 Kesalahan Cutoff 2024 (Rp 60Jt).'
+          },
+          {
+            name: 'Rekonsiliasi 4 Jurnal Penyesuaian (AJE-01 s.d. AJE-04)',
+            detail: 'Dampak neto terhadap Penjualan Bersih adalah -Rp 85Jt + Rp 32Jt + Rp 60Jt = +Rp 7.000.000, dikurangi beban kerugian piutang AJE-04 sebesar Rp 5.000.000 sehingga Laba Bersih naik dari Rp 1.700Jt menjadi Rp 1.702Jt.'
+          },
+          {
+            name: 'Grafik Waterfall Laba Bersih SVG',
+            detail: 'Fungsi renderWaterfallChart() memetakan jembatan koreksi dari Laba Unaudited Rp 1.700Jt melewati 4 batang penyesuaian hingga Laba Audited Rp 1.702Jt.'
+          }
+        ],
+        showSwatches: false,
+        codeTitle: 'Anatomi_1.html — Audit Financial Reconciliation & AJE Engine',
+        codeCaption: 'Alur Data: recalcFinancials() menghitung saldo Audited dan merender batang jembatan pada #waterfall-svg.',
+        code: `const financials = {
+  unaudited: {
+    sales: 8500000000,
+    gp: 2550000000,
+    badDebt: -42500000,
+    netInc: 1700000000,
+    ar: 850000000,
+    allowance: -42500000
+  },
+  aje: {
+    aje01_sales: -85000000, // TRX-003 Penjualan Fiktif
+    aje02_sales:  32000000, // TRX-004 Pengiriman Unbilled
+    aje03_sales:  60000000, // TRX-005 Kesalahan Cutoff
+    aje04_badDebt: -5000000 // TRX-002 Cadangan Piutang
+  }
+};
+// Dampak Neto Penjualan: +Rp 7.000.000 | Laba Bersih: +Rp 2.000.000`
+      }
+    };
+
+    /* =========================================================================
+       2. TRANSACTION SAMPLE DATA (REPLIKASI LENGKAP DARI ANATOMI_1.HTML)
+       ========================================================================= */
+    const transactions = {
+      1: {
+        code: 'TRX-001',
+        client: 'Toko Utama Jaya',
+        amount: 45000000,
+        limit: 100000000,
+        hasBL: true,
+        invoiceDate: '2023-12-15',
+        shippingDate: '2023-12-15',
+        status: 'PASS',
+        statusText: 'SISTEM NORMAL / VALID',
+        assertions: [
+          { name: 'Keterjadian (Occurrence)', valid: true },
+          { name: 'Kelengkapan (Completeness)', valid: true },
+          { name: 'Akurasi (Accuracy)', valid: true },
+          { name: 'Pisah Batas (Cutoff)', valid: true }
+        ],
+        diagnosis: '<strong>Status Audit VALID:</strong> Transaksi berjalan melintasi seluruh aparatus tanpa hambatan. Otorisasi kredit terpenuhi (Limit Rp 100Jt), Surat Jalan BL-2023-901 terverifikasi, dan dicatat pada periode 2023.',
+        rigState: {
+          valveOpenPercent: 100,
+          shippingPistonY: 0,
+          gearEngaged: true,
+          cutoffSwitchPos: 'LOCKED'
+        }
+      },
+      2: {
+        code: 'TRX-002',
+        client: 'Ritel Makmur',
+        amount: 120000000,
+        limit: 50000000,
+        hasBL: true,
+        invoiceDate: '2023-12-20',
+        shippingDate: '2023-12-20',
+        status: 'ALERT',
+        statusText: 'PELAMPAUAN LIMIT KREDIT (BYPASS)',
+        assertions: [
+          { name: 'Keterjadian (Occurrence)', valid: true },
+          { name: 'Kelengkapan (Completeness)', valid: true },
+          { name: 'Akurasi & Penilaian', valid: false },
+          { name: 'Pisah Batas (Cutoff)', valid: true }
+        ],
+        diagnosis: '<strong>Pelanggaran Otorisasi &amp; Akurasi Penilaian:</strong> Katup Kredit tertekan melebihi ambang batas (Limit Rp 50Jt vs Nilai Rp 120Jt). Terjadi penembusan sistem manual tanpa otorisasi formal Pejabat Kredit. Memerlukan <strong>AJE-04</strong> (Tambahan Cadangan Piutang Tak Tertagih Rp 5Jt).',
+        rigState: {
+          valveOpenPercent: 30,
+          shippingPistonY: 0,
+          gearEngaged: true,
+          cutoffSwitchPos: 'LOCKED'
+        }
+      },
+      3: {
+        code: 'TRX-003',
+        client: 'PT Serba Ada',
+        amount: 85000000,
+        limit: 150000000,
+        hasBL: false,
+        invoiceDate: '2023-12-28',
+        shippingDate: 'N/A (Tidak ada pengiriman)',
+        status: 'ALERT',
+        statusText: 'PENJUALAN FIKTIF (NO SHIPPING BL)',
+        assertions: [
+          { name: 'Keterjadian (Occurrence)', valid: false },
+          { name: 'Kelengkapan (Completeness)', valid: true },
+          { name: 'Akurasi (Accuracy)', valid: true },
+          { name: 'Pisah Batas (Cutoff)', valid: true }
+        ],
+        diagnosis: '<strong>Pelanggaran Asersi Keterjadian (Occurrence):</strong> Silinder Verifikasi Pengiriman macet karena tidak ada Surat Jalan (BL) dari gudang. Faktur INV-2023-883 diterbitkan tanpa pergerakan barang. Memerlukan <strong>AJE-01</strong> (Koreksi Penjualan Fiktif Rp 85Jt).',
+        rigState: {
+          valveOpenPercent: 100,
+          shippingPistonY: -25,
+          gearEngaged: false,
+          cutoffSwitchPos: 'LOCKED'
+        }
+      },
+      4: {
+        code: 'TRX-004',
+        client: 'Minimarket Sentrosa',
+        amount: 32000000,
+        limit: 80000000,
+        hasBL: true,
+        invoiceDate: 'Belum Ditagih (Unbilled)',
+        shippingDate: '2023-12-29',
+        status: 'ALERT',
+        statusText: 'PENGIRIMAN UNBILLED (OMISI)',
+        assertions: [
+          { name: 'Keterjadian (Occurrence)', valid: true },
+          { name: 'Kelengkapan (Completeness)', valid: false },
+          { name: 'Akurasi (Accuracy)', valid: true },
+          { name: 'Pisah Batas (Cutoff)', valid: true }
+        ],
+        diagnosis: '<strong>Pelanggaran Asersi Kelengkapan (Completeness):</strong> Roda Gigi Penagihan Otomatis terlepas (<em>disengaged</em>). Barang telah keluar dari gudang pada 29 Des 2023 (BL-2023-904), namun belum diterbitkan faktur penagihan. Memerlukan <strong>AJE-02</strong> (Pencatatan Unbilled Shipment Rp 32Jt).',
+        rigState: {
+          valveOpenPercent: 100,
+          shippingPistonY: 0,
+          gearEngaged: false,
+          cutoffSwitchPos: 'LOCKED'
+        }
+      },
+      5: {
+        code: 'TRX-005',
+        client: 'Toko Bintang',
+        amount: 60000000,
+        limit: 100000000,
+        hasBL: true,
+        invoiceDate: '2024-01-03',
+        shippingDate: '2023-12-30',
+        status: 'ALERT',
+        statusText: 'KESALAHAN PISAH BATAS (CUTOFF ERROR)',
+        assertions: [
+          { name: 'Keterjadian (Occurrence)', valid: true },
+          { name: 'Kelengkapan (Completeness)', valid: true },
+          { name: 'Akurasi (Accuracy)', valid: true },
+          { name: 'Pisah Batas (Cutoff)', valid: false }
+        ],
+        diagnosis: '<strong>Pelanggaran Asersi Pisah Batas (Cutoff):</strong> Sakelar Chrono bergeser ke periode 2024 padahal pengiriman fisik barang dilakukan pada 30 Des 2023. Pengakuan pendapatan tertunda secara tidak wajar. Memerlukan <strong>AJE-03</strong> (Koreksi Pisah Batas Rp 60Jt).',
+        rigState: {
+          valveOpenPercent: 100,
+          shippingPistonY: 0,
+          gearEngaged: true,
+          cutoffSwitchPos: 'UNLOCKED_2024'
+        }
+      }
+    };
+
+    const financials = {
+      unaudited: {
+        sales: 8500000000,
+        gp: 2550000000,
+        badDebt: -42500000,
+        netInc: 1700000000,
+        ar: 850000000,
+        allowance: -42500000
+      },
+      aje: {
+        aje01_sales: -85000000,
+        aje02_sales: 32000000,
+        aje03_sales: 60000000,
+        aje04_badDebt: -5000000
+      }
+    };
+
+    let currentLayerId = 1;
+    let currentTrxId = 1;
+    let xrayMode = false;
+    let isAnimating = true;
+
+    const animState = {
+      gearAngle: 0,
+      conveyorX: 0,
+      rafId: null
+    };
+
+    /* =========================================================================
+       3. LAYER ANATOMY INSPECTOR & X-RAY CONTROLLER
+       ========================================================================= */
+    function selectArchitectureLayer(layerId) {
+      currentLayerId = layerId;
+      const data = architectureLayers[layerId];
+
+      // Update active card styling
+      document.querySelectorAll('.layer-card').forEach(card => {
+        card.classList.toggle('selected', Number(card.dataset.layer) === layerId);
+      });
+
+      // Build prose column
+      const proseContainer = document.getElementById('layer-prose-container');
+      proseContainer.replaceChildren();
+
+      const h3 = document.createElement('h3');
+      h3.textContent = data.title;
+      proseContainer.appendChild(h3);
+
+      const p = document.createElement('p');
+      p.textContent = data.summary;
+      proseContainer.appendChild(p);
+
+      const listDiv = document.createElement('div');
+      listDiv.className = 'subcomponents-list';
+      data.subcomponents.forEach(item => {
+        const box = document.createElement('div');
+        box.className = 'subcomp-item';
+        const st = document.createElement('strong');
+        st.textContent = item.name;
+        const sp = document.createElement('span');
+        sp.textContent = item.detail;
+        box.appendChild(st);
+        box.appendChild(sp);
+        listDiv.appendChild(box);
+      });
+      proseContainer.appendChild(listDiv);
+
+      // Render swatch strip if Layer 1 is active
+      if (data.showSwatches) {
+        const swatches = [
+          { name: '--background', hex: '#faf9f5' },
+          { name: '--on-surface', hex: '#17181a' },
+          { name: '--primary-container', hex: '#f2b705' },
+          { name: '--secondary', hex: '#1f4e5f' },
+          { name: '--positive', hex: '#2b6e52' },
+          { name: '--error', hex: '#b42318' }
+        ];
+        const strip = document.createElement('div');
+        strip.className = 'swatch-strip';
+        swatches.forEach(sw => {
+          const chip = document.createElement('div');
+          chip.className = 'swatch-chip';
+          const box = document.createElement('div');
+          box.className = 'swatch-color';
+          box.style.backgroundColor = sw.hex;
+          const lbl = document.createElement('div');
+          lbl.textContent = `${sw.name} (${sw.hex})`;
+          chip.appendChild(box);
+          chip.appendChild(lbl);
+          strip.appendChild(chip);
+        });
+        proseContainer.appendChild(strip);
+      }
+
+      // Update Code Viewer
+      document.getElementById('code-snippet-title').textContent = data.codeTitle;
+      document.getElementById('code-snippet-body').textContent = data.code;
+      document.getElementById('code-snippet-caption').textContent = data.codeCaption;
+
+      // Highlight corresponding section in live simulator below
+      highlightSimulatorZone(layerId);
+    }
+
+    function highlightSimulatorZone(layerId) {
+      const zones = ['sim-rig-panel', 'sim-telemetry-strip', 'viewport-box', 'sim-financial-card'];
+      zones.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('xray-highlight-outline');
+      });
+
+      const targetMap = {
+        1: 'sim-rig-panel',
+        2: 'sim-telemetry-strip',
+        3: 'viewport-box',
+        4: 'sim-financial-card'
+      };
+      const target = document.getElementById(targetMap[layerId]);
+      if (target) {
+        target.classList.add('xray-highlight-outline');
+      }
+    }
+
+    function toggleXrayMode() {
+      xrayMode = !xrayMode;
+      const btn = document.getElementById('btn-xray-toggle');
+      const label = document.getElementById('xray-state-label');
+      btn.classList.toggle('active', xrayMode);
+      label.textContent = xrayMode ? 'ON (KOORDINAT & VEKTOR)' : 'OFF';
+      renderMovingParts();
+    }
+
+    function copyCurrentCode() {
+      const codeText = document.getElementById('code-snippet-body').textContent;
+      const btn = document.getElementById('copy-btn');
+      const textarea = document.createElement('textarea');
+      textarea.value = codeText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'Tersalin!';
+      } catch (e) {
+        btn.textContent = 'Gagal salin';
+      }
+      document.body.removeChild(textarea);
+      setTimeout(() => {
+        btn.textContent = 'Salin Snippet';
+      }, 1500);
+    }
+
+    /* =========================================================================
+       4. ISOMETRIC 30-DEGREE PROJECTION & SVG RIG ENGINE
+       ========================================================================= */
+    function isoProj(x, y, z, originX = 350, originY = 250) {
+      const isoX = (x - y) * 0.866;
+      const isoY = (x + y) * 0.5 - z;
+      return {
+        x: originX + isoX,
+        y: originY + isoY
+      };
+    }
+
+    function elSvg(type, attrs, children = null) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', type);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      if (typeof children === 'string') {
+        el.textContent = children;
+      } else if (Array.isArray(children)) {
+        children.forEach(c => c && el.appendChild(c));
+      }
+      return el;
+    }
+
+    function createIsoBlock(x, y, z, dx, dy, dz, colors, originX = 350, originY = 250) {
+      const g = elSvg('g', { class: 'iso-block' });
+
+      const v000 = isoProj(x, y, z, originX, originY);
+      const v100 = isoProj(x + dx, y, z, originX, originY);
+      const v110 = isoProj(x + dx, y + dy, z, originX, originY);
+      const v010 = isoProj(x, y + dy, z, originX, originY);
+
+      const v001 = isoProj(x, y, z + dz, originX, originY);
+      const v101 = isoProj(x + dx, y, z + dz, originX, originY);
+      const v111 = isoProj(x + dx, y + dy, z + dz, originX, originY);
+      const v011 = isoProj(x, y + dy, z + dz, originX, originY);
+
+      const topPts = `${v001.x.toFixed(1)},${v001.y.toFixed(1)} ${v101.x.toFixed(1)},${v101.y.toFixed(1)} ${v111.x.toFixed(1)},${v111.y.toFixed(1)} ${v011.x.toFixed(1)},${v011.y.toFixed(1)}`;
+      g.appendChild(elSvg('polygon', {
+        points: topPts,
+        fill: colors.top,
+        stroke: colors.stroke || 'var(--rig-steel-stroke)',
+        'stroke-width': '1',
+        'stroke-linejoin': 'round'
+      }));
+
+      const leftPts = `${v000.x.toFixed(1)},${v000.y.toFixed(1)} ${v010.x.toFixed(1)},${v010.y.toFixed(1)} ${v011.x.toFixed(1)},${v011.y.toFixed(1)} ${v001.x.toFixed(1)},${v001.y.toFixed(1)}`;
+      g.appendChild(elSvg('polygon', {
+        points: leftPts,
+        fill: colors.left,
+        stroke: colors.stroke || 'var(--rig-steel-stroke)',
+        'stroke-width': '1',
+        'stroke-linejoin': 'round'
+      }));
+
+      const rightPts = `${v100.x.toFixed(1)},${v100.y.toFixed(1)} ${v110.x.toFixed(1)},${v110.y.toFixed(1)} ${v111.x.toFixed(1)},${v111.y.toFixed(1)} ${v101.x.toFixed(1)},${v101.y.toFixed(1)}`;
+      g.appendChild(elSvg('polygon', {
+        points: rightPts,
+        fill: colors.right,
+        stroke: colors.stroke || 'var(--rig-steel-stroke)',
+        'stroke-width': '1',
+        'stroke-linejoin': 'round'
+      }));
+
+      return g;
+    }
+
+    function attachStationHover(element, title, detail, targetTrxId) {
+      const tooltip = document.getElementById('rig-tooltip');
+      const box = document.getElementById('viewport-box');
+      element.style.cursor = 'pointer';
+
+      element.addEventListener('mouseenter', (e) => {
+        tooltip.innerHTML = `<strong>${title}</strong><br>${detail}`;
+        tooltip.style.opacity = '1';
+      });
+
+      element.addEventListener('mousemove', (e) => {
+        const rect = box.getBoundingClientRect();
+        const x = Math.min(rect.width - 210, Math.max(10, e.clientX - rect.left + 12));
+        const y = Math.min(rect.height - 65, Math.max(10, e.clientY - rect.top - 10));
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+      });
+
+      element.addEventListener('mouseleave', () => {
+        tooltip.style.opacity = '0';
+      });
+
+      element.addEventListener('click', () => {
+        if (targetTrxId) {
+          selectTransaction(targetTrxId);
+        }
+      });
+    }
+
+    function buildStaticRig() {
+      const svg = document.getElementById('audit-rig-svg');
+      svg.replaceChildren();
+
+      const originX = 350;
+      const originY = 250;
+
+      // Layer 0: Base Platform & Grid
+      const bgLayer = elSvg('g', { id: 'layer-bg' });
+
+      bgLayer.appendChild(createIsoBlock(-180, -100, -20, 360, 200, 20, {
+        top: 'var(--rig-base-top)',
+        left: 'var(--rig-base-left)',
+        right: 'var(--rig-base-right)',
+        stroke: 'var(--rig-base-stroke)'
+      }, originX, originY));
+
+      for (let i = -160; i <= 160; i += 40) {
+        const p1 = isoProj(i, -90, 0, originX, originY);
+        const p2 = isoProj(i, 90, 0, originX, originY);
+        bgLayer.appendChild(elSvg('line', {
+          x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+          stroke: 'var(--rig-grid-line)', 'stroke-width': '1', opacity: '0.35'
+        }));
+      }
+
+      const footColor = {
+        top: 'var(--rig-foot-top)',
+        left: 'var(--rig-foot-left)',
+        right: 'var(--rig-foot-right)',
+        stroke: '#000'
+      };
+      bgLayer.appendChild(createIsoBlock(-175, -95, -35, 25, 25, 15, footColor, originX, originY));
+      bgLayer.appendChild(createIsoBlock(150, -95, -35, 25, 25, 15, footColor, originX, originY));
+      bgLayer.appendChild(createIsoBlock(-175, 70, -35, 25, 25, 15, footColor, originX, originY));
+      bgLayer.appendChild(createIsoBlock(150, 70, -35, 25, 25, 15, footColor, originX, originY));
+      svg.appendChild(bgLayer);
+
+      // Layer 1: 4 Mechanical Stations
+      const structLayer = elSvg('g', { id: 'layer-struct' });
+
+      // Station 1: Katup Kredit
+      const st1 = createIsoBlock(-145, -40, 0, 40, 80, 40, {
+        top: 'var(--rig-dark-steel-top)',
+        left: 'var(--rig-dark-steel-left)',
+        right: 'var(--rig-dark-steel-right)'
+      }, originX, originY);
+      attachStationHover(st1, 'Station 1: Katup Kredit', 'Menguji otorisasi limit kredit. Klik untuk simulasi TRX-002 (Bypass Kredit).', 2);
+      structLayer.appendChild(st1);
+
+      const pSt1 = isoProj(-125, 50, 0, originX, originY);
+      structLayer.appendChild(elSvg('text', {
+        x: pSt1.x, y: pSt1.y + 15, 'text-anchor': 'middle',
+        fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '600'
+      }, 'ST-1: KATUP KREDIT'));
+
+      // Station 2: Silinder BL
+      const st2 = createIsoBlock(-55, -40, 0, 40, 80, 70, {
+        top: 'var(--rig-steel-top)',
+        left: 'var(--rig-steel-left)',
+        right: 'var(--rig-steel-right)'
+      }, originX, originY);
+      attachStationHover(st2, 'Station 2: Silinder BL', 'Memverifikasi Surat Jalan (Bill of Lading). Klik untuk simulasi TRX-003 (Penjualan Fiktif).', 3);
+      structLayer.appendChild(st2);
+
+      const pSt2 = isoProj(-35, 50, 0, originX, originY);
+      structLayer.appendChild(elSvg('text', {
+        x: pSt2.x, y: pSt2.y + 15, 'text-anchor': 'middle',
+        fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '600'
+      }, 'ST-2: SILINDER BL'));
+
+      // Station 3: Roda Gigi Billing
+      const st3 = createIsoBlock(25, -40, 0, 50, 80, 50, {
+        top: 'var(--rig-petrol-top)',
+        left: 'var(--rig-petrol-left)',
+        right: 'var(--rig-petrol-right)'
+      }, originX, originY);
+      attachStationHover(st3, 'Station 3: Roda Gigi Billing', 'Mengonversi pengiriman menjadi faktur penagihan. Klik untuk simulasi TRX-004 (Unbilled).', 4);
+      structLayer.appendChild(st3);
+
+      const pSt3 = isoProj(50, 50, 0, originX, originY);
+      structLayer.appendChild(elSvg('text', {
+        x: pSt3.x, y: pSt3.y + 15, 'text-anchor': 'middle',
+        fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '600'
+      }, 'ST-3: GIGI BILLING'));
+
+      // Station 4: Sakelar Cutoff
+      const st4 = createIsoBlock(105, -40, 0, 40, 80, 35, {
+        top: 'var(--rig-brass-top)',
+        left: 'var(--rig-brass-left)',
+        right: 'var(--rig-brass-right)'
+      }, originX, originY);
+      attachStationHover(st4, 'Station 4: Sakelar Cutoff', 'Mengunci periode akuntansi 2023. Klik untuk simulasi TRX-005 (Cutoff Error).', 5);
+      structLayer.appendChild(st4);
+
+      const pSt4 = isoProj(125, 50, 0, originX, originY);
+      structLayer.appendChild(elSvg('text', {
+        x: pSt4.x, y: pSt4.y + 15, 'text-anchor': 'middle',
+        fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '600'
+      }, 'ST-4: SAKELAR CUTOFF'));
+
+      // Conveyor Rail
+      structLayer.appendChild(createIsoBlock(-150, -8, 20, 300, 16, 6, {
+        top: 'var(--rig-subject-top)',
+        left: 'var(--rig-subject-left)',
+        right: 'var(--rig-subject-right)'
+      }, originX, originY));
+
+      svg.appendChild(structLayer);
+
+      // Layer 2: Dynamic Moving Parts
+      svg.appendChild(elSvg('g', { id: 'layer-dynamic' }));
+
+      // Layer 3: HUD Beacon & X-Ray Overlay
+      const hudLayer = elSvg('g', { id: 'layer-hud' });
+      const beaconPos = isoProj(160, -80, 100, originX, originY);
+      const beaconG = elSvg('g', { id: 'hud-beacon' });
+      beaconG.appendChild(elSvg('circle', {
+        cx: beaconPos.x, cy: beaconPos.y, r: 15, id: 'beacon-glow', fill: 'rgba(43, 110, 82, 0.25)'
+      }));
+      beaconG.appendChild(elSvg('circle', {
+        cx: beaconPos.x, cy: beaconPos.y, r: 8, id: 'beacon-bulb',
+        fill: 'var(--rig-pine-left)', stroke: 'var(--outline)', 'stroke-width': '1.5'
+      }));
+      beaconG.appendChild(elSvg('text', {
+        x: beaconPos.x - 16, y: beaconPos.y + 4, 'text-anchor': 'end',
+        fill: 'var(--on-surface)', 'font-family': 'var(--font-label)', 'font-size': '9', 'font-weight': '700'
+      }, 'STATUS BEACON'));
+      hudLayer.appendChild(beaconG);
+
+      svg.appendChild(hudLayer);
+    }
+
+    function renderMovingParts() {
+      const dynamicLayer = document.getElementById('layer-dynamic');
+      if (!dynamicLayer) return;
+      dynamicLayer.replaceChildren();
+
+      const originX = 350;
+      const originY = 250;
+      const trx = transactions[currentTrxId];
+      const rs = trx.rigState;
+
+      // 1. Katup Kredit (Station 1)
+      const valveHeight = 40 + (rs.valveOpenPercent * 0.3);
+      const valveColor = rs.valveOpenPercent < 50
+        ? { top: 'var(--rig-alert-top)', left: 'var(--rig-alert-left)', right: 'var(--rig-alert-right)' }
+        : { top: 'var(--rig-pine-top)', left: 'var(--rig-pine-left)', right: 'var(--rig-pine-right)' };
+
+      dynamicLayer.appendChild(createIsoBlock(-130, -5, 40, 10, 10, valveHeight, valveColor, originX, originY));
+
+      const vTopPos = isoProj(-125, 0, 40 + valveHeight, originX, originY);
+      dynamicLayer.appendChild(elSvg('ellipse', {
+        cx: vTopPos.x, cy: vTopPos.y, rx: 18, ry: 10,
+        fill: valveColor.top, stroke: 'var(--outline)', 'stroke-width': '1.5'
+      }));
+      dynamicLayer.appendChild(elSvg('text', {
+        x: vTopPos.x, y: vTopPos.y + 3, 'text-anchor': 'middle',
+        fill: '#ffffff', 'font-family': 'var(--font-label)', 'font-size': '8.5', 'font-weight': '700'
+      }, `${rs.valveOpenPercent}%`));
+
+      // 2. Silinder Pengiriman BL (Station 2)
+      const pistonZ = 70 + rs.shippingPistonY;
+      const pistonColor = trx.hasBL
+        ? { top: 'var(--rig-pine-top)', left: 'var(--rig-pine-left)', right: 'var(--rig-pine-right)' }
+        : { top: 'var(--rig-alert-top)', left: 'var(--rig-alert-left)', right: 'var(--rig-alert-right)' };
+
+      dynamicLayer.appendChild(createIsoBlock(-45, -10, pistonZ, 20, 20, 35, pistonColor, originX, originY));
+
+      const pistPos = isoProj(-35, 0, pistonZ + 40, originX, originY);
+      dynamicLayer.appendChild(elSvg('text', {
+        x: pistPos.x, y: pistPos.y, 'text-anchor': 'middle',
+        fill: trx.hasBL ? 'var(--positive)' : 'var(--error)',
+        'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '700'
+      }, trx.hasBL ? 'BL OK' : 'NO BL!'));
+
+      // 3. Roda Gigi Penagihan (Station 3)
+      const gearCenter = isoProj(50, 0, 55, originX, originY);
+      const gearColor = rs.gearEngaged ? 'var(--rig-brass-top)' : 'var(--rig-alert-top)';
+      const gearG = elSvg('g', { id: 'billing-gear' });
+      gearG.appendChild(elSvg('ellipse', {
+        cx: gearCenter.x, cy: gearCenter.y, rx: 24, ry: 13,
+        fill: gearColor, stroke: 'var(--outline)', 'stroke-width': '1.5'
+      }));
+
+      for (let a = 0; a < 360; a += 45) {
+        const rad = (a + animState.gearAngle) * (Math.PI / 180);
+        const tx = gearCenter.x + Math.cos(rad) * 24;
+        const ty = gearCenter.y + Math.sin(rad) * 13;
+        gearG.appendChild(elSvg('line', {
+          x1: gearCenter.x, y1: gearCenter.y, x2: tx, y2: ty,
+          stroke: 'var(--outline)', 'stroke-width': '1.5'
+        }));
+      }
+      dynamicLayer.appendChild(gearG);
+
+      // 4. Sakelar Cutoff Chrono (Station 4)
+      const isLocked = rs.cutoffSwitchPos === 'LOCKED';
+      const switchColor = isLocked
+        ? { top: 'var(--rig-pine-top)', left: 'var(--rig-pine-left)', right: 'var(--rig-pine-right)' }
+        : { top: 'var(--rig-alert-top)', left: 'var(--rig-alert-left)', right: 'var(--rig-alert-right)' };
+
+      const switchOffsetY = isLocked ? -15 : 15;
+      dynamicLayer.appendChild(createIsoBlock(115, switchOffsetY - 8, 35, 20, 16, 25, switchColor, originX, originY));
+
+      const swPos = isoProj(125, switchOffsetY, 66, originX, originY);
+      dynamicLayer.appendChild(elSvg('text', {
+        x: swPos.x, y: swPos.y, 'text-anchor': 'middle',
+        fill: isLocked ? 'var(--positive)' : 'var(--error)',
+        'font-family': 'var(--font-label)', 'font-size': '9.5', 'font-weight': '700'
+      }, isLocked ? '2023 (OK)' : '2024 (ERR)'));
+
+      // 5. Payload Dokumen Transaksi di atas Konveyor
+      const docX = -130 + (animState.conveyorX % 260);
+      const docZ = 28;
+      dynamicLayer.appendChild(createIsoBlock(docX - 12, -12, docZ, 24, 24, 8, {
+        top: 'var(--rig-gold-top)',
+        left: 'var(--rig-gold-left)',
+        right: 'var(--rig-gold-right)'
+      }, originX, originY));
+
+      const docPos = isoProj(docX, 0, docZ + 13, originX, originY);
+      dynamicLayer.appendChild(elSvg('text', {
+        x: docPos.x, y: docPos.y, 'text-anchor': 'middle',
+        fill: 'var(--on-surface)', 'font-family': 'var(--font-label)', 'font-size': '8.5', 'font-weight': '700'
+      }, trx.code));
+
+      // 6. X-Ray Engineering Overlay (Koordinat 3D & Vektor Proyeksi)
+      if (xrayMode) {
+        const xrayG = elSvg('g', { id: 'xray-overlay' });
+        const origPt = isoProj(0, 0, 0, originX, originY);
+        const xAxisPt = isoProj(175, 0, 0, originX, originY);
+        const yAxisPt = isoProj(0, 95, 0, originX, originY);
+        const zAxisPt = isoProj(0, 0, 115, originX, originY);
+
+        // Sumbu X, Y, Z isometrik
+        xrayG.appendChild(elSvg('line', {
+          x1: origPt.x, y1: origPt.y, x2: xAxisPt.x, y2: xAxisPt.y,
+          stroke: '#1f4e5f', 'stroke-width': '1.5', 'stroke-dasharray': '4 3'
+        }));
+        xrayG.appendChild(elSvg('text', {
+          x: xAxisPt.x + 6, y: xAxisPt.y, fill: '#1f4e5f',
+          'font-family': 'var(--font-label)', 'font-size': '9', 'font-weight': '700'
+        }, '+X (Alur Dokumen)'));
+
+        xrayG.appendChild(elSvg('line', {
+          x1: origPt.x, y1: origPt.y, x2: yAxisPt.x, y2: yAxisPt.y,
+          stroke: '#785008', 'stroke-width': '1.5', 'stroke-dasharray': '4 3'
+        }));
+        xrayG.appendChild(elSvg('text', {
+          x: yAxisPt.x - 10, y: yAxisPt.y + 12, fill: '#785008',
+          'font-family': 'var(--font-label)', 'font-size': '9', 'font-weight': '700'
+        }, '+Y (Cutoff Axis)'));
+
+        xrayG.appendChild(elSvg('line', {
+          x1: origPt.x, y1: origPt.y, x2: zAxisPt.x, y2: zAxisPt.y,
+          stroke: '#b42318', 'stroke-width': '1.5', 'stroke-dasharray': '4 3'
+        }));
+        xrayG.appendChild(elSvg('text', {
+          x: zAxisPt.x + 6, y: zAxisPt.y, fill: '#b42318',
+          'font-family': 'var(--font-label)', 'font-size': '9', 'font-weight': '700'
+        }, '+Z (Elevasi Aktuator)'));
+
+        // Live Coordinate Readout Badge inside SVG
+        xrayG.appendChild(elSvg('rect', {
+          x: 12, y: 12, width: 245, height: 42, rx: 3,
+          fill: 'rgba(23, 24, 26, 0.9)', stroke: '#f2b705', 'stroke-width': '1'
+        }));
+        xrayG.appendChild(elSvg('text', {
+          x: 20, y: 28, fill: '#f2b705',
+          'font-family': 'var(--font-label)', 'font-size': '8.5', 'font-weight': '700'
+        }, `X-RAY STATE: docX=${docX.toFixed(0)} | gearAngle=${animState.gearAngle}°`));
+        xrayG.appendChild(elSvg('text', {
+          x: 20, y: 44, fill: '#faf9f5',
+          'font-family': 'var(--font-label)', 'font-size': '8'
+        }, `valve=${rs.valveOpenPercent}% | pistonZ=${pistonZ} | cutoff=${rs.cutoffSwitchPos}`));
+
+        dynamicLayer.appendChild(xrayG);
+      }
+
+      // Beacon Lamp Update
+      const bulb = document.getElementById('beacon-bulb');
+      const glow = document.getElementById('beacon-glow');
+      if (bulb && glow) {
+        if (trx.status === 'ALERT') {
+          bulb.setAttribute('fill', 'var(--rig-alert-left)');
+          glow.setAttribute('fill', 'rgba(217, 74, 61, 0.42)');
+        } else {
+          bulb.setAttribute('fill', 'var(--rig-pine-left)');
+          glow.setAttribute('fill', 'rgba(43, 110, 82, 0.25)');
+        }
+      }
+    }
+
+    function stepAnimation() {
+      if (!isAnimating) return;
+      const trx = transactions[currentTrxId];
+      if (trx.rigState.gearEngaged) {
+        animState.gearAngle = (animState.gearAngle + 2) % 360;
+      }
+      animState.conveyorX = (animState.conveyorX + 1.15) % 260;
+      renderMovingParts();
+      animState.rafId = requestAnimationFrame(stepAnimation);
+    }
+
+    function toggleConveyorAnimation() {
+      isAnimating = !isAnimating;
+      const btn = document.getElementById('btn-anim-toggle');
+      const dot = document.getElementById('sim-live-dot');
+      if (isAnimating) {
+        btn.textContent = 'Kinetika Konveyor: AKTIF';
+        btn.classList.add('active');
+        dot.style.background = 'var(--positive)';
+        animState.rafId = requestAnimationFrame(stepAnimation);
+      } else {
+        btn.textContent = 'Kinetika Konveyor: JEDA';
+        btn.classList.remove('active');
+        dot.style.background = 'var(--warning)';
+        if (animState.rafId) cancelAnimationFrame(animState.rafId);
+      }
+    }
+
+    /* =========================================================================
+       5. TRANSACTION SELECTION & WORKING PAPER SYNCHRONIZATION
+       ========================================================================= */
+    function selectTransaction(trxId) {
+      currentTrxId = trxId;
+      const trx = transactions[trxId];
+
+      // Update Selector Buttons
+      document.querySelectorAll('.trx-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === trxId);
+      });
+
+      // Update Rig Status Pill
+      const statusEl = document.getElementById('rig-status');
+      const statusText = document.getElementById('status-text');
+      statusEl.className = `status-indicator ${trx.status === 'ALERT' ? 'alert' : 'pass'}`;
+      statusText.textContent = trx.statusText;
+
+      // Update Telemetry 4-Cell Strip
+      const teleValve = document.getElementById('tele-valve');
+      const valveExceeded = trx.amount > trx.limit;
+      teleValve.textContent = `${trx.rigState.valveOpenPercent}% (${valveExceeded ? 'EXCEEDED' : 'OK'})`;
+      teleValve.className = `telemetry-val ${valveExceeded ? 'err' : 'ok'}`;
+
+      const teleShip = document.getElementById('tele-shipping');
+      teleShip.textContent = trx.hasBL ? 'VERIFIED (BL)' : 'MISSING BL!';
+      teleShip.className = `telemetry-val ${trx.hasBL ? 'ok' : 'err'}`;
+
+      const teleBill = document.getElementById('tele-billing');
+      teleBill.textContent = trx.rigState.gearEngaged ? 'ENGAGED' : 'DISENGAGED';
+      teleBill.className = `telemetry-val ${trx.rigState.gearEngaged ? 'ok' : 'err'}`;
+
+      const teleCut = document.getElementById('tele-cutoff');
+      const cutLocked = trx.rigState.cutoffSwitchPos === 'LOCKED';
+      teleCut.textContent = trx.rigState.cutoffSwitchPos;
+      teleCut.className = `telemetry-val ${cutLocked ? 'ok' : 'err'}`;
+
+      // Update Working Paper Diagnosis Card
+      document.getElementById('trx-id-chip').textContent = trx.code;
+      document.getElementById('trx-title').textContent = `${trx.code}: ${trx.client}`;
+      document.getElementById('trx-sub').textContent =
+        `Nilai Transaksi: Rp ${trx.amount.toLocaleString('id-ID')} | Limit Kredit: Rp ${trx.limit.toLocaleString('id-ID')} | Tgl Faktur: ${trx.invoiceDate}`;
+
+      const diagBox = document.getElementById('trx-diagnosis');
+      diagBox.innerHTML = trx.diagnosis;
+      diagBox.classList.toggle('alert-border', trx.status === 'ALERT');
+
+      // Update Assertion Chips
+      const chipsContainer = document.getElementById('assertion-chips');
+      chipsContainer.replaceChildren();
+      trx.assertions.forEach(ast => {
+        const chip = document.createElement('span');
+        chip.className = `assertion-chip ${ast.valid ? '' : 'violated'}`;
+        chip.textContent = `${ast.name}: ${ast.valid ? 'PASS' : 'VIOLATED'}`;
+        chipsContainer.appendChild(chip);
+      });
+
+      // Highlight matching AJE card in Tab 2
+      [2, 3, 4, 5].forEach(id => {
+        const ajeCard = document.getElementById(`aje-card-${id}`);
+        if (ajeCard) ajeCard.classList.toggle('highlighted', id === trxId);
+      });
+
+      renderMovingParts();
+    }
+
+    function cycleNextTransaction() {
+      const nextId = currentTrxId >= 5 ? 1 : currentTrxId + 1;
+      selectTransaction(nextId);
+    }
+
+    function switchTab(btnEl, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      btnEl.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === 'tab-financials') {
+        renderWaterfallChart();
+      }
+    }
+
+    /* =========================================================================
+       6. FINANCIAL RECONCILIATION & WATERFALL SVG CHART
+       ========================================================================= */
+    function recalcFinancials() {
+      const u = financials.unaudited;
+      const a = financials.aje;
+
+      const netSalesAje = a.aje01_sales + a.aje02_sales + a.aje03_sales; // +7.000.000
+      const auditedSales = u.sales + netSalesAje;
+      const auditedGp = u.gp + netSalesAje;
+
+      const badDebtAje = a.aje04_badDebt; // -5.000.000
+      const auditedBadDebt = u.badDebt + badDebtAje;
+
+      const netIncomeAje = netSalesAje + badDebtAje; // +2.000.000
+      const auditedNetInc = u.netInc + netIncomeAje;
+
+      document.getElementById('aje-sales').textContent = `+${netSalesAje.toLocaleString('id-ID')}`;
+      document.getElementById('audited-sales').textContent = auditedSales.toLocaleString('id-ID');
+
+      document.getElementById('aje-gp').textContent = `+${netSalesAje.toLocaleString('id-ID')}`;
+      document.getElementById('audited-gp').textContent = auditedGp.toLocaleString('id-ID');
+
+      document.getElementById('aje-baddebt').textContent = badDebtAje.toLocaleString('id-ID');
+      document.getElementById('audited-baddebt').textContent = `(${Math.abs(auditedBadDebt).toLocaleString('id-ID')})`;
+
+      document.getElementById('aje-net-inc').textContent = `+${netIncomeAje.toLocaleString('id-ID')}`;
+      document.getElementById('audited-net-inc').textContent = auditedNetInc.toLocaleString('id-ID');
+
+      document.getElementById('aje-ar').textContent = `+${netSalesAje.toLocaleString('id-ID')}`;
+      document.getElementById('audited-ar').textContent = (u.ar + netSalesAje).toLocaleString('id-ID');
+
+      document.getElementById('aje-allowance').textContent = badDebtAje.toLocaleString('id-ID');
+      document.getElementById('audited-allowance').textContent = `(${Math.abs(u.allowance + badDebtAje).toLocaleString('id-ID')})`;
+
+      renderWaterfallChart();
+    }
+
+    function renderWaterfallChart() {
+      const svg = document.getElementById('waterfall-svg');
+      if (!svg) return;
+      svg.replaceChildren();
+
+      const bars = [
+        { label: 'Unaudited', start: 1580, end: 1700, type: 'total', deltaText: '1.700Jt' },
+        { label: 'AJE-01', start: 1700, end: 1615, type: 'sub', deltaText: '-85Jt' },
+        { label: 'AJE-02', start: 1615, end: 1647, type: 'add', deltaText: '+32Jt' },
+        { label: 'AJE-03', start: 1647, end: 1707, type: 'add', deltaText: '+60Jt' },
+        { label: 'AJE-04', start: 1707, end: 1702, type: 'sub', deltaText: '-5Jt' },
+        { label: 'Audited', start: 1580, end: 1702, type: 'total', deltaText: '1.702Jt' }
+      ];
+
+      const minVal = 1580;
+      const maxVal = 1735;
+      const plotW = 460;
+      const plotH = 140;
+      const plotX = 32;
+      const plotY = 24;
+
+      const yOf = (val) => plotY + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
+      const stepW = plotW / bars.length;
+      const barW = stepW * 0.56;
+
+      const frag = document.createDocumentFragment();
+
+      frag.appendChild(elSvg('line', {
+        x1: plotX, y1: plotY + plotH, x2: plotX + plotW, y2: plotY + plotH,
+        stroke: 'var(--outline-muted)', 'stroke-width': '1'
+      }));
+
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        const bx = plotX + i * stepW + (stepW - barW) / 2;
+
+        const yTop = yOf(Math.max(b.start, b.end));
+        const yBot = yOf(Math.min(b.start, b.end));
+        const h = Math.max(4, yBot - yTop);
+
+        let fillColor = 'var(--primary)';
+        if (b.type === 'add') fillColor = 'var(--positive)';
+        if (b.type === 'sub') fillColor = 'var(--error)';
+
+        frag.appendChild(elSvg('rect', {
+          x: bx.toFixed(1), y: yTop.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1),
+          fill: fillColor, rx: '2'
+        }));
+
+        if (i < bars.length - 1) {
+          const yConn = yOf(b.end);
+          frag.appendChild(elSvg('line', {
+            x1: (bx + barW).toFixed(1), y1: yConn.toFixed(1),
+            x2: (bx + stepW).toFixed(1), y2: yConn.toFixed(1),
+            stroke: 'var(--on-surface-variant)', 'stroke-width': '1', 'stroke-dasharray': '2 2'
+          }));
+        }
+
+        frag.appendChild(elSvg('text', {
+          x: (bx + barW * 0.5).toFixed(1),
+          y: (yTop - 6).toFixed(1),
+          'text-anchor': 'middle',
+          fill: 'var(--on-surface)',
+          'font-family': 'var(--font-label)',
+          'font-size': '10.5',
+          'font-weight': '700'
+        }, b.deltaText));
+
+        frag.appendChild(elSvg('text', {
+          x: (bx + barW * 0.5).toFixed(1),
+          y: (plotY + plotH + 17).toFixed(1),
+          'text-anchor': 'middle',
+          fill: 'var(--on-surface-variant)',
+          'font-family': 'var(--font-label)',
+          'font-size': '9.5',
+          'font-weight': '600'
+        }, b.label));
+      }
+
+      svg.replaceChildren(frag);
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      selectArchitectureLayer(1);
+      buildStaticRig();
+      selectTransaction(1);
+      recalcFinancials();
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        isAnimating = false;
+        document.getElementById('btn-anim-toggle').textContent = 'Kinetika Konveyor: STATIS';
+        document.getElementById('btn-anim-toggle').classList.remove('active');
+        renderMovingParts();
+      } else {
+        animState.rafId = requestAnimationFrame(stepAnimation);
+      }
+    });
+  </script>
+</body>
+</html>
