@@ -44,7 +44,7 @@ Berikut merupakan gambaran umum pengerjaan tugas berdasarkan Pertemuan perkuliah
 | **3** | Visualisasi Interaktif (Anatomi & Buku 3D) | HTML, CSS, JavaScript |
 | **4** | Simulasi Isometrik menggunakan Google AI Studio | Web App, HTML, Word |
 | **5** | Gamifikasi & Diorama Interaktif | Web App, HTML, Word |
-| **6** | Pengembangan Materi Audio-Visual berbasis AI | MP4, Word, PDF |
+| **6** | Pengembangan Materi Audio-Visual berbasis AI | MP4, Word |
 
 ---
 
