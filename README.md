@@ -54,47 +54,19 @@ Berikut merupakan gambaran umum pengerjaan tugas berdasarkan Pertemuan perkuliah
 
 Pertemuan ini berisi kumpulan dokumen pemeriksaan siklus penjualan yang mencakup pengolahan data transaksi, penyusunan Kertas Kerja Audit (KKA), dokumentasi bukti pendukung, serta rangkuman materi mengenai perbandingan siklus akuntansi dan siklus audit.
 
-**Berkas terkait:**
-
-- `Audit Siklus Penjualan.docx` — Dokumen pembahasan dan analisis audit siklus penjualan.
-- `kertas-kerja-audit-siklus-penjualan.docx` — Dokumentasi kertas kerja audit.
-- `laporan-audit-siklus-penjualan.pdf` — Laporan hasil pemeriksaan audit siklus penjualan.
-- Berkas pendukung lainnya yang berkaitan dengan proses pemeriksaan siklus penjualan.
-
 ### 🔹 Pertemuan 2 — Artefak Pemeriksaan & Audit Sampling
 
 Pertemuan ini mendokumentasikan praktik pemeriksaan audit pada siklus penjualan, meliputi pengujian sampel, analisis bukti audit, serta penyelesaian studi kasus berdasarkan dokumen yang disediakan oleh klien.
 
-**Berkas terkait:**
-
-- Lembar kerja pemeriksaan dalam format `.xlsx`.
-- Dokumen analisis dan perhitungan audit sampling dalam format `.docx`.
-- Dokumentasi pendukung pelaksanaan pengujian audit.
-
 ### 🔹 Pertemuan 3 — Visualisasi Interaktif (HTML & 3D)
 
 Pertemuan ini mengeksplorasi pemanfaatan teknologi berbasis web untuk menyajikan materi dan proses pemeriksaan audit melalui visualisasi interaktif. Pengembangan ini bertujuan meningkatkan pemahaman terhadap tahapan inspeksi melalui media digital yang lebih menarik, visual, dan mudah dipahami.
-
-**Berkas utama:**
-
-| Nama Berkas | Deskripsi |
-|:---|:---|
-| `anatomi_1.html` | Visualisasi interaktif anatomi proses inspeksi dalam siklus penjualan. |
-| `Book3D.html` | Modul buku digital 3D interaktif sebagai media pembelajaran. |
-
-> **Catatan:** Untuk menikmati seluruh fitur interaktif, unduh berkas HTML terlebih dahulu, kemudian buka menggunakan browser seperti Google Chrome, Microsoft Edge, atau Mozilla Firefox.
 
 ### 🔹 Pertemuan 4 — Simulasi Isometrik (Google AI Studio)
 
 Pertemuan ini berfokus pada pengembangan aplikasi simulasi audit sampling dengan pendekatan visual isometrik 3D menggunakan Google AI Studio.
 
 Simulasi dirancang untuk menggambarkan proses pengambilan sampel audit melalui lingkungan visual yang interaktif sehingga pengguna dapat memahami tahapan dan mekanisme audit sampling secara lebih eksploratif.
-
-**Komponen proyek:**
-
-- **Aplikasi Utama:** Simulasi audit sampling berbasis visual isometrik 3D.
-- **Flowchart:** `Flowchart Isometrik.html`, berisi alur proses simulasi dalam bentuk bagan interaktif.
-- **Dokumentasi:** Dokumen `.docx` yang memuat informasi proyek dan tautan akses aplikasi.
 
 **Tautan aplikasi:**
 
@@ -108,12 +80,6 @@ Pertemuan ini berisi perancangan media pembelajaran audit berbasis gamifikasi me
 
 Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksploratif, dan menarik dalam memahami konsep serta tahapan pemeriksaan audit melalui pendekatan interaktif.
 
-**Komponen proyek:**
-
-- Aplikasi diorama interaktif atau mini-game.
-- Folder yang berisi file inti dan aset pengembangan proyek.
-- Dokumen `.docx` yang memuat informasi proyek serta tautan akses aplikasi.
-
 **Tautan aplikasi:**
 
 🔗 **https://audit-diorama-simulator-siklus-penjualan-penagiha.ai.studio/**
@@ -125,13 +91,6 @@ Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksplora
 Pertemuan ini berfokus pada penyusunan materi edukasi mengenai audit dalam bentuk konten audio-visual yang dikembangkan dengan bantuan teknologi Artificial Intelligence (AI).
 
 Materi disusun melalui beberapa tahapan, mulai dari perancangan naskah, pembagian segmen, pengembangan konten, hingga produksi video sebagai media penyampaian informasi pembelajaran.
-
-**Berkas utama:**
-
-- Naskah atau skrip video untuk setiap segmen.
-- Dokumentasi proses penyusunan dan pengembangan materi.
-- Hasil akhir video edukasi dalam format `.mp4`.
-- Dokumen pendukung dalam format `.docx` atau `.pdf`.
 
 ---
 
