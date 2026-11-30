@@ -98,7 +98,7 @@ Simulasi dirancang untuk menggambarkan proses pengambilan sampel audit melalui l
 
 **Tautan aplikasi:**
 
-🔗 **[Buka Aplikasi Isometrik](#)**
+🔗 **https://pt-abc-simulasi-audit-isometric-3d-271730877989.asia-southeast1.run.app/**
 
 > **Catatan:** Ganti tautan di atas dengan URL aplikasi Google AI Studio atau tautan deployment proyek yang sebenarnya.
 
@@ -116,7 +116,7 @@ Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksplora
 
 **Tautan aplikasi:**
 
-🔗 **[Buka Diorama Interaktif](#)**
+🔗 **https://audit-diorama-simulator-siklus-penjualan-penagiha.ai.studio/**
 
 > **Catatan:** Ganti tautan di atas dengan URL aplikasi yang telah dipublikasikan atau di-deploy.
 
