@@ -72,8 +72,6 @@ Simulasi dirancang untuk menggambarkan proses pengambilan sampel audit melalui l
 
 🔗 **https://pt-abc-simulasi-audit-isometric-3d-271730877989.asia-southeast1.run.app/**
 
-> **Catatan:** Ganti tautan di atas dengan URL aplikasi Google AI Studio atau tautan deployment proyek yang sebenarnya.
-
 ### 🔹 Pertemuan 5 — Gamifikasi & Diorama Interaktif
 
 Pertemuan ini berisi perancangan media pembelajaran audit berbasis gamifikasi melalui pengembangan diorama interaktif atau mini-game.
@@ -83,8 +81,6 @@ Proyek ini bertujuan menghadirkan pengalaman belajar yang lebih visual, eksplora
 **Tautan aplikasi:**
 
 🔗 **https://audit-diorama-simulator-siklus-penjualan-penagiha.ai.studio/**
-
-> **Catatan:** Ganti tautan di atas dengan URL aplikasi yang telah dipublikasikan atau di-deploy.
 
 ### 🔹 Pertemuan 6 — Materi Audio-Visual (Video AI)
 
